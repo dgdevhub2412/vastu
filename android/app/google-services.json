@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "599063249317",
+    "project_id": "vastu-2039d",
+    "storage_bucket": "vastu-2039d.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:599063249317:android:72a54018f702184677684c",
+        "android_client_info": {
+          "package_name": "com.example.vastu"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyA8vlJNV3J9DmXDW6HPQOHviJn06EJCeE0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
