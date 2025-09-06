@@ -1,11 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:vastu/Category/categories/machi.dart';
-import 'package:vastu/Category/categories/photo_frame.dart';
-import 'package:vastu/Category/categories/show_piece.dart';
-import 'package:vastu/Category/categories/statue.dart';
-import 'package:vastu/Category/categories/wall_clock.dart';
-import 'package:vastu/Category/categories/wallpaper.dart';
 import 'package:vastu/color/appcolor.dart';
 import 'package:vastu/screen/product_screen.dart';
 

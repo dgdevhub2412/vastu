@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:vastu/authentication/login.dart';
-import 'package:vastu/main_screen.dart';
+import 'package:vastu/screen/main_screen.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);

@@ -2,8 +2,11 @@ import 'dart:async';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
-import 'package:vastu/Category/category_screen.dart';
+import 'package:vastu/screen/categories.dart';
 import 'package:vastu/color/appcolor.dart';
+
+import '../api/api_service.dart';
+import '../widget/upload.dart';
 
 class MainScreen extends StatefulWidget {
   const MainScreen({Key? key}) : super(key: key);
@@ -32,13 +35,14 @@ class _MainScreenState extends State<MainScreen> {
     'assets/top/15.jpg',
   ];
 
- 
   int currentPage = 0;
   Timer? _timer;
+  bool admin = false;
 
   @override
   void initState() {
     super.initState();
+    _checkAdmin();
     currentPage = images.length * 1000;
     _pageController = PageController(initialPage: currentPage);
     _startAutoScroll();
@@ -60,6 +64,13 @@ class _MainScreenState extends State<MainScreen> {
     _pageController.dispose();
     _timer?.cancel();
     super.dispose();
+  }
+
+  Future<void> _checkAdmin() async {
+    final isAdmin = await ApiService.isAdmin();
+    setState(() {
+      admin = isAdmin;
+    });
   }
 
   @override
@@ -111,7 +122,8 @@ class _MainScreenState extends State<MainScreen> {
                 child: PageView.builder(
                   controller: _pageController,
                   onPageChanged: (index) {
-                    currentPage = index; // <-- Update current page if user swipes
+                    currentPage =
+                        index; // <-- Update current page if user swipes
                   },
                   itemBuilder: (context, index) {
                     final imageIndex = index % images.length;
@@ -137,7 +149,7 @@ class _MainScreenState extends State<MainScreen> {
                 ),
               ),
             ),
-        
+
             const SizedBox(height: 15),
             Stack(
               children: [
@@ -180,15 +192,13 @@ class _MainScreenState extends State<MainScreen> {
                 ),
               ],
             ),
-        
+
             const SizedBox(height: 20),
-          const CategoryScreen()
-        
+            const CategoryScreen(),
           ],
         ),
       ),
+      floatingActionButton: admin ? ImageUploader() : null,
     );
   }
-
- 
 }
